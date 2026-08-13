@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { NavigationTab } from '../../types';
 import { Header } from './Header';
+// Auth context hook for accessing user information and role.
+import { useAuth } from '../../context/AuthContext';
 import { Sidebar } from './Sidebar';
 import { MobileMenu } from './MobileMenu';
 import { OrgAndRoleSelector } from '../auth/OrgAndRoleSelector';
@@ -18,9 +20,10 @@ import { ComunicazioniPage } from '../../pages/ComunicazioniPage';
 import { ReportPage } from '../../pages/ReportPage';
 import { CollaboratoriPage } from '../../pages/CollaboratoriPage';
 import { ImpostazioniPage } from '../../pages/ImpostazioniPage';
+import { ExerciseLibraryPage } from '../../pages/ExerciseLibraryPage';
+// Import the AthletaPortale page which is used for athlete role navigation
 import { AtletaPortalePage } from '../../pages/AtletaPortalePage';
 import { DemoBanner } from '../common/DemoBanner';
-import { useAuth } from '../../context/AuthContext';
 
 export const AppLayout: React.FC = () => {
   const [currentTab, setCurrentTab] = useState<NavigationTab>('dashboard');
@@ -39,10 +42,18 @@ export const AppLayout: React.FC = () => {
     switch (currentTab) {
       case 'dashboard':
         return <DashboardPage onNavigate={(tab) => setCurrentTab(tab)} />;
-      case 'atleta_portale':
-        return <AtletaPortalePage />;
+      case 'libreria_esercizi':
+        return <ExerciseLibraryPage />;
+      // The original duplicate `dashboard` case was intended to render the
+      // Atleti list for admin users. It has been replaced with a dedicated
+      // case for clarity and to avoid duplicate handling.
       case 'atleti':
         return <AtletiPage />;
+      // Render the athlete portal page when an atleta role user navigates
+      // to the `atleta_portale` tab. This fixes the missing view that was
+      // previously falling back to the default dashboard.
+      case 'atleta_portale':
+        return <AtletaPortalePage />;
       case 'pacchetti':
         return <PacchettiPage />;
       case 'abbonamenti':

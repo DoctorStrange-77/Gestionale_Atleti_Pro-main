@@ -1,17 +1,35 @@
 import React, { useState } from 'react';
-import { useExercises } from '../../context/ExercisesContext';
-import { ExerciseFilter, ExerciseSort, MuscleGroup, Equipment, MovementPattern, DifficultyLevel, BilateralMode } from '../../types';
-import { Search, Filter, Plus, List, Grid2x2, Download, Archive, Trash2, MoreVertical } from 'lucide-react';
+ // Import the exercises context using the correct relative path.
+ // The file is located under src/pages, while the context lives in src/context.
+ // Therefore we need to go up one directory only: '../context/...'.
+ import { useExercises } from '../context/ExercisesContext';
+import { Exercise, ExerciseFilter, ExerciseSort, MuscleGroup, Equipment, MovementPattern, DifficultyLevel, BilateralMode } from '../../types';
+import { Modal } from '../components/common/Modal';
 
 interface ExerciseLibraryPageProps {
   view?: 'card' | 'list';
 }
 
 export const ExerciseLibraryPage: React.FC<ExerciseLibraryPageProps> = ({ view = 'card' }) => {
-  const { exercises, searchAndFilterExercises } = useExercises();
+  const { exercises, searchAndFilterExercises, addExercise } = useExercises();
   const [searchTerm, setSearchTerm] = useState('');
   const [activeFilters, setActiveFilters] = useState<ExerciseFilter>({});
   const [sortConfig, setSortConfig] = useState<ExerciseSort>({ field: 'name', direction: 'asc' });
+  const [currentView, setCurrentView] = useState<'card' | 'list'>(view);
+  const [isNewExerciseModalOpen, setIsNewExerciseModalOpen] = useState(false);
+
+  // Load view preference from localStorage
+  useEffect(() => {
+    const savedView = localStorage.getItem('exerciseLibraryView');
+    if (savedView && (savedView === 'card' || savedView === 'list')) {
+      setCurrentView(savedView);
+    }
+  }, []);
+
+  // Save view preference to localStorage
+  useEffect(() => {
+    localStorage.setItem('exerciseLibraryView', currentView);
+  }, [currentView]);
 
   const filteredExercises = searchAndFilterExercises(
     { ...activeFilters, searchTerm },
@@ -59,14 +77,14 @@ export const ExerciseLibraryPage: React.FC<ExerciseLibraryPageProps> = ({ view =
         </div>
         <div className="flex items-center gap-1">
           <button
-            className={`px-3 py-1.5 text-xs rounded-md transition-colors ${view === 'card' ? 'bg-zinc-700 text-white' : 'text-zinc-400 hover:bg-zinc-800'}`}
-            onClick={() => {}}
+            className={`px-3 py-1.5 text-xs rounded-md transition-colors ${currentView === 'card' ? 'bg-zinc-700 text-white' : 'text-zinc-400 hover:bg-zinc-800'}`}
+            onClick={() => setCurrentView('card')}
           >
             <Grid2x2 className="w-3 h-3 inline" />
           </button>
           <button
-            className={`px-3 py-1.5 text-xs rounded-md transition-colors ${view === 'list' ? 'bg-zinc-700 text-white' : 'text-zinc-400 hover:bg-zinc-800'}`}
-            onClick={() => {}}
+            className={`px-3 py-1.5 text-xs rounded-md transition-colors ${currentView === 'list' ? 'bg-zinc-700 text-white' : 'text-zinc-400 hover:bg-zinc-800'}`}
+            onClick={() => setCurrentView('list')}
           >
             <List className="w-3 h-3 inline" />
           </button>
@@ -74,7 +92,7 @@ export const ExerciseLibraryPage: React.FC<ExerciseLibraryPageProps> = ({ view =
       </div>
 
       {filteredExercises.length > 0 ? (
-        view === 'card' ? (
+        currentView === 'card' ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredExercises.map((exercise) => (
               <ExerciseCard key={exercise.id} exercise={exercise} />
@@ -97,7 +115,7 @@ export const ExerciseLibraryPage: React.FC<ExerciseLibraryPageProps> = ({ view =
 };
 
 interface ExerciseCardProps {
-  exercise: any; // TODO: Replace with actual Exercise type
+  exercise: Exercise;
 }
 
 const ExerciseCard: React.FC<ExerciseCardProps> = ({ exercise }) => {
@@ -120,7 +138,7 @@ const ExerciseCard: React.FC<ExerciseCardProps> = ({ exercise }) => {
 };
 
 interface ExerciseListItemProps {
-  exercise: any; // TODO: Replace with actual Exercise type
+  exercise: Exercise;
 }
 
 const ExerciseListItem: React.FC<ExerciseListItemProps> = ({ exercise }) => {

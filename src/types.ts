@@ -1,4 +1,5 @@
 export type NavigationTab =
+  | 'libreria_esercizi'
   | 'dashboard'
   | 'atleti'
   | 'pacchetti'
