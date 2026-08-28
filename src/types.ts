@@ -1,3 +1,5 @@
+export type AppWorkspace = 'gestionale' | 'coaching';
+
 export type NavigationTab =
   | 'libreria_esercizi'
   | 'dashboard'

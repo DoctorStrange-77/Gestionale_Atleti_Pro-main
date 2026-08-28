@@ -1,5 +1,6 @@
 // Centralized Storage Keys configuration for local application data
 export const STORAGE_KEYS = {
+  WORKSPACE: 'builder_athlete_workspace',
   ATHLETES: 'builder_athlete_athletes_list',
   PACKAGES: 'b_packages_list',
   SUBSCRIPTIONS: 'b_subscriptions_list_v2',

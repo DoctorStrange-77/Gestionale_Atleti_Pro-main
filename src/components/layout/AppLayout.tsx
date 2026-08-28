@@ -7,6 +7,7 @@ import { Sidebar } from './Sidebar';
 import { MobileMenu } from './MobileMenu';
 import { OrgAndRoleSelector } from '../auth/OrgAndRoleSelector';
 import { DashboardPage } from '../../pages/DashboardPage';
+import { CoachingDashboardPage } from '../../pages/CoachingDashboardPage';
 import { AtletiPage } from '../../pages/AtletiPage';
 import { PacchettiPage } from '../../pages/PacchettiPage';
 import { AbbonamentiPage } from '../../pages/AbbonamentiPage';
@@ -24,12 +25,15 @@ import { ExerciseLibraryPage } from '../../pages/ExerciseLibraryPage';
 // Import the AthletaPortale page which is used for athlete role navigation
 import { AtletaPortalePage } from '../../pages/AtletaPortalePage';
 import { DemoBanner } from '../common/DemoBanner';
+import { WorkspaceToggle } from './WorkspaceToggle';
+import { useWorkspace } from '../../context/WorkspaceContext';
 
 export const AppLayout: React.FC = () => {
   const [currentTab, setCurrentTab] = useState<NavigationTab>('dashboard');
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const { user } = useAuth();
+  const { workspace } = useWorkspace();
 
   // Auto switch tab if current active tab is not allowed for user role
   useEffect(() => {
@@ -39,6 +43,9 @@ export const AppLayout: React.FC = () => {
   }, [user?.role]);
 
   const renderActiveView = () => {
+    if (workspace === 'coaching') {
+      return <CoachingDashboardPage />;
+    }
     switch (currentTab) {
       case 'dashboard':
         return <DashboardPage onNavigate={(tab) => setCurrentTab(tab)} />;
@@ -108,6 +115,14 @@ export const AppLayout: React.FC = () => {
 
         {/* Top Org & Role Testing Switcher Bar */}
         <OrgAndRoleSelector />
+
+        {/* Workspace Toggle: GESTIONALE ↔ COACHING */}
+        <div className="bg-zinc-950 border-b border-zinc-800/60 px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-3 shrink-0">
+          <WorkspaceToggle />
+          <span className="text-[10px] uppercase tracking-widest text-zinc-500 hidden sm:inline">
+            Modalità {workspace === 'gestionale' ? 'Gestionale' : 'Coaching'}
+          </span>
+        </div>
 
         {/* Top Header */}
         <Header

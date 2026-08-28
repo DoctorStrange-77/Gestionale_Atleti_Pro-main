@@ -10,6 +10,7 @@ import { CalendarProvider } from './context/CalendarContext';
 import { DocumentsProvider } from './context/DocumentsContext';
 import { CommunicationsProvider } from './context/CommunicationsContext';
 import { SettingsProvider } from './context/SettingsContext';
+import { WorkspaceProvider } from './context/WorkspaceContext';
 import { AuthProvider } from './context/AuthContext';
 import { useAuth } from './context/AuthContext';
 import { RegisterPaymentModal } from './components/payments/RegisterPaymentModal';
@@ -71,29 +72,31 @@ export default function App() {
           <FirstRunSetupPage onCompleted={setOwnerProfile} />
         ) : (
           <AuthProvider ownerProfile={ownerProfile}>
-            <ExercisesProvider>
-              <AthletesProvider>
-                <PackagesProvider>
-                  <SubscriptionsProvider>
-                    <PaymentsProvider>
-                      <RenewalsProvider>
-                        <TasksProvider>
-                          <CalendarProvider>
-                            <DocumentsProvider>
-                              <CommunicationsProvider>
-                                <SettingsProvider>
-                                  <MainContent />
-                                </SettingsProvider>
-                              </CommunicationsProvider>
-                            </DocumentsProvider>
-                          </CalendarProvider>
-                        </TasksProvider>
-                      </RenewalsProvider>
-                    </PaymentsProvider>
-                  </SubscriptionsProvider>
-                </PackagesProvider>
-              </AthletesProvider>
-            </ExercisesProvider>
+            <WorkspaceProvider>
+              <ExercisesProvider>
+                <AthletesProvider>
+                  <PackagesProvider>
+                    <SubscriptionsProvider>
+                      <PaymentsProvider>
+                        <RenewalsProvider>
+                          <TasksProvider>
+                            <CalendarProvider>
+                              <DocumentsProvider>
+                                <CommunicationsProvider>
+                                  <SettingsProvider>
+                                    <MainContent />
+                                  </SettingsProvider>
+                                </CommunicationsProvider>
+                              </DocumentsProvider>
+                            </CalendarProvider>
+                          </TasksProvider>
+                        </RenewalsProvider>
+                      </PaymentsProvider>
+                    </SubscriptionsProvider>
+                  </PackagesProvider>
+                </AthletesProvider>
+              </ExercisesProvider>
+            </WorkspaceProvider>
           </AuthProvider>
         )}
         <ToastContainer />
